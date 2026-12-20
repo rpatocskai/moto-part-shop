@@ -1,0 +1,43 @@
+import { AdminLayout } from '@/components/layout/AdminLayout';
+import { MainLayout } from '@/components/layout/MainLayout';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from './ProtectedRoute';
+
+// Ideiglenes helyőrző komponensek, amíg elkészülnek a valódi oldalak
+const Placeholder = ({ title }: { title: string }) => <h2>{title}</h2>;
+
+export const AppRoutes = () => {
+  return (
+    <Routes>
+      {/* Publikus webshop útvonalak */}
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Placeholder title="Főoldal (Motorválasztó)" />} />
+        <Route path="/products" element={<Placeholder title="Terméklista" />} />
+        <Route path="/products/:slug" element={<Placeholder title="Termék részletek" />} />
+        <Route path="/cart" element={<Placeholder title="Kosár" />} />
+        <Route path="/checkout" element={<Placeholder title="Pénztár" />} />
+
+        {/* Kötelező jogi oldalak */}
+        <Route path="/aszf" element={<Placeholder title="Általános Szerződési Feltételek" />} />
+        <Route path="/adatvedelem" element={<Placeholder title="Adatkezelési tájékoztató" />} />
+        <Route path="/impresszum" element={<Placeholder title="Impresszum" />} />
+        <Route path="/elallas" element={<Placeholder title="14 napos elállási nyilatkozat" />} />
+      </Route>
+
+      {/* Admin bejelentkezés (publikus) */}
+      <Route path="/admin/login" element={<Placeholder title="Admin Bejelentkezés" />} />
+
+      {/* Védett Admin felület */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="/admin/orders" replace />} />
+          <Route path="orders" element={<Placeholder title="Beérkező rendelések" />} />
+          <Route path="stock" element={<Placeholder title="Készletkezelő" />} />
+        </Route>
+      </Route>
+
+      {/* 404 - Nem létező útvonal esetén irányítás a főoldalra */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+};
