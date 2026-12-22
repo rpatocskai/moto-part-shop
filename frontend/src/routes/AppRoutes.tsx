@@ -1,17 +1,19 @@
+import { PageHeader } from '@/components/common/PageHeader';
 import { AdminLayout } from '@/components/layout/AdminLayout';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './ProtectedRoute';
 
-// Ideiglenes helyőrző komponensek, amíg elkészülnek a valódi oldalak
-const Placeholder = ({ title }: { title: string }) => <h2>{title}</h2>;
+const Placeholder = ({ title, subtitle }: { title: string; subtitle?: string }) => (
+  <PageHeader title={title} subtitle={subtitle || 'Ez az oldal fejlesztés alatt áll.'} />
+);
 
 export const AppRoutes = () => {
   return (
     <Routes>
       {/* Publikus webshop útvonalak */}
       <Route element={<MainLayout />}>
-        <Route path="/" element={<Placeholder title="Főoldal (Motorválasztó)" />} />
+        <Route path="/" element={<Placeholder title="Főoldal" />} />
         <Route path="/products" element={<Placeholder title="Terméklista" />} />
         <Route path="/products/:slug" element={<Placeholder title="Termék részletek" />} />
         <Route path="/cart" element={<Placeholder title="Kosár" />} />
