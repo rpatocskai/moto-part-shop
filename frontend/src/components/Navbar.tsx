@@ -15,12 +15,16 @@ import {
   alpha,
 } from '@mui/material';
 import { useState, type FormEvent } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 
 export const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
   const cartItemsCount = 0;
+
+  // Az alkatrészek oldalon van saját nagy kereső, ott ne duplázzuk
+  const showNavbarSearch = location.pathname !== '/products';
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -123,44 +127,46 @@ export const Navbar = () => {
           </Box>
 
           {/* Gyorskereső mező (asztali nézetben) */}
-          <Box
-            component="form"
-            onSubmit={handleSearch}
-            sx={{
-              display: { xs: 'none', md: 'flex' },
-              alignItems: 'center',
-              flexGrow: 1,
-              maxWidth: 420,
-              mx: 'auto',
-              bgcolor: 'rgba(255, 255, 255, 0.07)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: 2.5,
-              px: 1.5,
-              py: 0.4,
-              transition: 'all 0.2s ease',
-              '&:focus-within': {
-                bgcolor: 'rgba(255, 255, 255, 0.12)',
-                borderColor: 'secondary.main',
-                boxShadow: '0 0 0 3px rgba(255, 87, 34, 0.15)',
-              },
-            }}
-          >
-            <SearchIcon sx={{ color: 'grey.400', mr: 1, fontSize: 20 }} />
-            <InputBase
-              placeholder="Keresés cikkszám (pl. HF204) vagy név alapján..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+          {showNavbarSearch && (
+            <Box
+              component="form"
+              onSubmit={handleSearch}
               sx={{
-                color: 'common.white',
-                fontSize: '0.875rem',
-                width: '100%',
-                '& input::placeholder': {
-                  color: 'grey.400',
-                  opacity: 1,
+                display: { xs: 'none', md: 'flex' },
+                alignItems: 'center',
+                flexGrow: 1,
+                maxWidth: 420,
+                mx: 'auto',
+                bgcolor: 'rgba(255, 255, 255, 0.07)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                borderRadius: 2.5,
+                px: 1.5,
+                py: 0.4,
+                transition: 'all 0.2s ease',
+                '&:focus-within': {
+                  bgcolor: 'rgba(255, 255, 255, 0.12)',
+                  borderColor: 'secondary.main',
+                  boxShadow: '0 0 0 3px rgba(255, 87, 34, 0.15)',
                 },
               }}
-            />
-          </Box>
+            >
+              <SearchIcon sx={{ color: 'grey.400', mr: 1, fontSize: 20 }} />
+              <InputBase
+                placeholder="Keresés cikkszám (pl. HF204) vagy név alapján..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                sx={{
+                  color: 'common.white',
+                  fontSize: '0.875rem',
+                  width: '100%',
+                  '& input::placeholder': {
+                    color: 'grey.400',
+                    opacity: 1,
+                  },
+                }}
+              />
+            </Box>
+          )}
 
           {/* Navigációs elemek és Kosár */}
           <Box
