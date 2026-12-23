@@ -1,4 +1,5 @@
 // src/components/Navbar.tsx
+import { useCartStore } from '@/features/cart/store/useCartStore';
 import SearchIcon from '@mui/icons-material/Search';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import TwoWheelerIcon from '@mui/icons-material/TwoWheeler';
@@ -21,7 +22,7 @@ export const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
-  const cartItemsCount = 0;
+  const cartItemsCount = useCartStore((state) => state.getTotalItems());
 
   // Az alkatrészek oldalon van saját nagy kereső, ott ne duplázzuk
   const showNavbarSearch = location.pathname !== '/products';

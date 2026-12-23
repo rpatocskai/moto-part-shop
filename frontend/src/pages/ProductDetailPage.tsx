@@ -1,6 +1,7 @@
 // src/pages/ProductDetailPage.tsx
 import { PriceTag } from '@/components/common/PriceTag';
 import { StockBadge } from '@/components/common/StockBadge';
+import { useCartStore } from '@/features/cart/store/useCartStore';
 import { MOCK_PRODUCTS } from '@/features/products/types/api/mockProducts';
 import AddIcon from '@mui/icons-material/Add';
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
@@ -30,6 +31,7 @@ export const ProductDetailPage = () => {
   const [quantity, setQuantity] = useState(1);
   const [copiedSku, setCopiedSku] = useState(false);
 
+  const addItem = useCartStore((state) => state.addItem);
   const product = MOCK_PRODUCTS.find((p) => p.slug === slug);
 
   if (!product) {
@@ -66,7 +68,8 @@ export const ProductDetailPage = () => {
   };
 
   const handleAddToCart = () => {
-    console.log(`Kosárba rakva: ${product.name} (${quantity} db)`);
+    if (!product) return;
+    addItem(product, quantity);
   };
 
   return (

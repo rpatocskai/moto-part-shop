@@ -1,5 +1,6 @@
 // src/pages/ProductListPage.tsx
 
+import { useCartStore } from '@/features/cart/store/useCartStore';
 import { ProductGrid } from '@/features/products/components/ProductGrid';
 import { MOCK_PRODUCTS } from '@/features/products/types/api/mockProducts';
 import { type Product } from '@/features/products/types/product.types';
@@ -45,8 +46,10 @@ export const ProductListPage = () => {
     });
   }, [products, search, onlyInStock]);
 
+  const addItem = useCartStore((state) => state.addItem);
+
   const handleAddToCart = (product: Product) => {
-    console.log('Kosárba rakva:', product.name);
+    addItem(product, 1);
   };
 
   return (
