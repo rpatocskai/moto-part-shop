@@ -3,6 +3,11 @@ import { AdminLayout } from '@/components/layout/AdminLayout';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { CartPage } from '@/pages/CartPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
+import { HomePage } from '@/pages/HomePage';
+import { AszfPage } from '@/pages/legal/AszfPage';
+import { ElallasPage } from '@/pages/legal/ElallasPage';
+import { GdprPage } from '@/pages/legal/GdprPage';
+import { ImpresszumPage } from '@/pages/legal/ImpresszumPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
 import { ProductListPage } from '@/pages/ProductListPage';
 import { Navigate, Route, Routes } from 'react-router-dom';
@@ -17,17 +22,17 @@ export const AppRoutes = () => {
     <Routes>
       {/* Publikus webshop útvonalak */}
       <Route element={<MainLayout />}>
-        <Route path="/" element={<Placeholder title="Főoldal" />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductListPage />} />
         <Route path="/products/:slug" element={<ProductDetailPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
 
         {/* Kötelező jogi oldalak */}
-        <Route path="/aszf" element={<Placeholder title="Általános Szerződési Feltételek" />} />
-        <Route path="/adatvedelem" element={<Placeholder title="Adatkezelési tájékoztató" />} />
-        <Route path="/impresszum" element={<Placeholder title="Impresszum" />} />
-        <Route path="/elallas" element={<Placeholder title="14 napos elállási nyilatkozat" />} />
+        <Route path="/aszf" element={<AszfPage />} />
+        <Route path="/adatvedelem" element={<GdprPage />} />
+        <Route path="/impresszum" element={<ImpresszumPage />} />
+        <Route path="/elallas" element={<ElallasPage />} />
       </Route>
 
       {/* Admin bejelentkezés (publikus) */}
