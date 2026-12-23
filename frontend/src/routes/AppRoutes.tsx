@@ -1,6 +1,7 @@
 import { PageHeader } from '@/components/common/PageHeader';
 import { AdminLayout } from '@/components/layout/AdminLayout';
 import { MainLayout } from '@/components/layout/MainLayout';
+import { CartPage } from '@/pages/CartPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
 import { ProductListPage } from '@/pages/ProductListPage';
 import { Navigate, Route, Routes } from 'react-router-dom';
@@ -18,7 +19,7 @@ export const AppRoutes = () => {
         <Route path="/" element={<Placeholder title="Főoldal" />} />
         <Route path="/products" element={<ProductListPage />} />
         <Route path="/products/:slug" element={<ProductDetailPage />} />
-        <Route path="/cart" element={<Placeholder title="Kosár" />} />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<Placeholder title="Pénztár" />} />
 
         {/* Kötelező jogi oldalak */}
